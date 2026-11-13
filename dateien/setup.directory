@@ -1,0 +1,5 @@
+> color : 0
+  > accent : 0
+    > font : sans
+      > bi : 01
+        > filetypes : "docx,pdf,html,js,css,png,jpg,jpeg,svg,webp,txt,md,markdown"
