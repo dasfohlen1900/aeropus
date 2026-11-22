@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalender – Android</title>
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+  <div class="android-shell">
+    <div id="sys-status-bar" class="status-bar"></div>
+    <div id="sys-qs-root"></div>
+
+    <header class="app-topbar">
+      <div class="app-title-group">
+        <a href="start.html" class="icon-btn" title="Startbildschirm">
+          <span class="material-symbols-rounded">arrow_back</span>
+        </a>
+        <div>
+          <h1 style="font-size:22px;font-weight:700;">Kalender</h1>
+          <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Termine & Erinnerungen</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="m3-card" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+        <input type="text" id="ev-title" class="m3-input" style="flex:2;min-width:190px;" placeholder="Neuer Termin…">
+        <input type="date" id="ev-date" class="m3-input" style="flex:1;min-width:140px;" value="2026-11-22">
+        <input type="time" id="ev-time" class="m3-input" style="flex:1;min-width:110px;" value="15:00">
+        <button class="m3-btn" onclick="addEvent()">
+          <span class="material-symbols-rounded" style="font-size:18px;">event_available</span>
+          <span>Speichern</span>
+        </button>
+      </div>
+
+      <div id="event-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </main>
+
+    <nav id="sys-gesture-nav" class="gesture-nav"></nav>
+  </div>
+
+  <script src="system.js"></script>
+  <script>AndroidOS.requireUnlocked(true);</script>
+  <script>
+    AndroidOS.mountShell();
+
+    function addEvent() {
+      const title = document.getElementById('ev-title').value.trim();
+      const date = document.getElementById('ev-date').value;
+      const time = document.getElementById('ev-time').value;
+      if (!title) return;
+      AndroidOS.updateState(s => {
+        s.calendarEvents.unshift({ id: 'c_' + Date.now(), title, date, time });
+      });
+      document.getElementById('ev-title').value = '';
+      renderEvents();
+    }
+
+    function removeEvent(id) {
+      AndroidOS.updateState(s => {
+        s.calendarEvents = s.calendarEvents.filter(e => e.id !== id);
+      });
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const list = AndroidOS.getState().calendarEvents || [];
+      document.getElementById('event-list').innerHTML = list.map(ev => `
+        <div class="m3-card-filled" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="padding:10px 14px;border-radius:16px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);font-weight:700;text-align:center;">
+              <div style="font-size:12px;">${ev.date}</div>
+              <div style="font-size:15px;">${ev.time} Uhr</div>
+            </div>
+            <div style="font-weight:700;font-size:16px;">${ev.title}</div>
+          </div>
+          <button class="icon-btn" onclick="removeEvent('${ev.id}')">
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+        </div>
+      `).join('');
+    }
+    renderEvents();
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechner – Android</title>
+  <link rel="stylesheet" href="system.css">
+  <style>
+    .calc-box {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .calc-screen {
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 28px;
+      padding: 24px;
+      text-align: right;
+      margin-bottom: 16px;
+    }
+    .calc-expr {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      min-height: 24px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .calc-val {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 700;
+      overflow-x: auto;
+    }
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .key {
+      height: 66px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .key:active { transform: scale(0.94); }
+    .key.op {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+    .key.ac {
+      background: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+    .key.eq {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="android-shell">
+    <div id="sys-status-bar" class="status-bar"></div>
+    <div id="sys-qs-root"></div>
+
+    <header class="app-topbar">
+      <div class="app-title-group">
+        <a href="start.html" class="icon-btn" title="Startbildschirm">
+          <span class="material-symbols-rounded">arrow_back</span>
+        </a>
+        <div>
+          <h1 style="font-size:22px;font-weight:700;">Rechner</h1>
+          <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">Material 3 Taschenrechner</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="calc-box">
+        <div class="calc-screen">
+          <div class="calc-expr" id="calc-expr"></div>
+          <div class="calc-val" id="calc-val">0</div>
+        </div>
+        <div class="calc-keys">
+          <button class="key ac" onclick="clearAll()">AC</button>
+          <button class="key op" onclick="toggleSign()">±</button>
+          <button class="key op" onclick="percent()">%</button>
+          <button class="key op" onclick="setOp('/')">÷</button>
+
+          <button class="key" onclick="digit('7')">7</button>
+          <button class="key" onclick="digit('8')">8</button>
+          <button class="key" onclick="digit('9')">9</button>
+          <button class="key op" onclick="setOp('*')">×</button>
+
+          <button class="key" onclick="digit('4')">4</button>
+          <button class="key" onclick="digit('5')">5</button>
+          <button class="key" onclick="digit('6')">6</button>
+          <button class="key op" onclick="setOp('-')">−</button>
+
+          <button class="key" onclick="digit('1')">1</button>
+          <button class="key" onclick="digit('2')">2</button>
+          <button class="key" onclick="digit('3')">3</button>
+          <button class="key op" onclick="setOp('+')">+</button>
+
+          <button class="key" onclick="digit('0')">0</button>
+          <button class="key" onclick="decimal()">,</button>
+          <button class="key" onclick="backspace()">⌫</button>
+          <button class="key eq" onclick="equals()">=</button>
+        </div>
+      </div>
+    </main>
+
+    <nav id="sys-gesture-nav" class="gesture-nav"></nav>
+  </div>
+
+  <script src="system.js"></script>
+  <script>AndroidOS.requireUnlocked(true);</script>
+  <script>
+    AndroidOS.mountShell();
+
+    let cur = '0';
+    let prev = null;
+    let op = null;
+    let resetNext = false;
+
+    function updateUI() {
+      document.getElementById('calc-val').textContent = cur.replace('.', ',');
+      const map = { '/': '÷', '*': '×', '-': '−', '+': '+' };
+      document.getElementById('calc-expr').textContent = (prev !== null && op) ? `${String(prev).replace('.', ',')} ${map[op]}` : '';
+    }
+
+    function digit(d) {
+      if (cur === 'Fehler' || resetNext) {
+        cur = d;
+        resetNext = false;
+      } else {
+        cur = cur === '0' ? d : cur + d;
+      }
+      updateUI();
+    }
+
+    function decimal() {
+      if (cur === 'Fehler' || resetNext) {
+        cur = '0.';
+        resetNext = false;
+      } else if (!cur.includes('.')) {
+        cur += '.';
+      }
+      updateUI();
+    }
+
+    function clearAll() {
+      cur = '0';
+      prev = null;
+      op = null;
+      resetNext = false;
+      updateUI();
+    }
+
+    function backspace() {
+      if (resetNext || cur === 'Fehler') return;
+      cur = cur.length > 1 ? cur.slice(0, -1) : '0';
+      updateUI();
+    }
+
+    function toggleSign() {
+      if (cur === '0' || cur === 'Fehler') return;
+      cur = cur.startsWith('-') ? cur.slice(1) : '-' + cur;
+      updateUI();
+    }
+
+    function percent() {
+      const v = parseFloat(cur);
+      if (!Number.isNaN(v)) cur = String(v / 100);
+      updateUI();
+    }
+
+    function compute() {
+      const a = prev;
+      const b = parseFloat(cur);
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '*') return a * b;
+      if (op === '/') return b === 0 ? NaN : a / b;
+      return b;
+    }
+
+    function setOp(nextOp) {
+      if (cur === 'Fehler') return;
+      const v = parseFloat(cur);
+      if (prev === null) {
+        prev = v;
+      } else if (!resetNext) {
+        const res = compute();
+        if (!Number.isFinite(res)) {
+          cur = 'Fehler'; prev = null; op = null; updateUI(); return;
+        }
+        prev = Math.round(res * 1e8) / 1e8;
+        cur = String(prev);
+      }
+      op = nextOp;
+      resetNext = true;
+      updateUI();
+    }
+
+    function equals() {
+      if (prev === null || !op || cur === 'Fehler') return;
+      const res = compute();
+      cur = Number.isFinite(res) ? String(Math.round(res * 1e8) / 1e8) : 'Fehler';
+      prev = null;
+      op = null;
+      resetNext = true;
+      updateUI();
+    }
+  </script>
+</body>
+</html>

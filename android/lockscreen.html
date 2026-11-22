@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sperrbildschirm – Android</title>
+  <link rel="stylesheet" href="system.css">
+  <style>
+    .lock-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 36px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 15%, var(--md-sys-color-primary-container), var(--md-sys-color-surface) 70%);
+      border-radius: 36px;
+    }
+    .lock-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lock-clock-block {
+      text-align: center;
+      margin-top: 8px;
+    }
+    .lock-clock {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 15vw, 104px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .lock-date {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 8px;
+    }
+    .lock-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .notif-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .notif-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 88%, transparent);
+      backdrop-filter: blur(12px);
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .pin-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 24px;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      margin-bottom: 14px;
+    }
+    .pin-panel.open {
+      display: flex;
+    }
+    .pin-dots {
+      display: flex;
+      gap: 10px;
+    }
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid var(--md-sys-color-primary);
+      background: transparent;
+    }
+    .pin-dot.filled {
+      background: var(--md-sys-color-primary);
+    }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 10px;
+    }
+    .pin-key {
+      height: 52px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pin-key:active {
+      transform: scale(0.95);
+    }
+    .lock-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .lock-circle-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .power-sheet {
+      display: none;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--md-sys-color-surface-container-high);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+    .power-sheet.open {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="android-shell">
+    <div id="sys-status-bar" class="status-bar"></div>
+    <div id="sys-qs-root"></div>
+
+    <main class="lock-wrap" id="lock-surface">
+      <div>
+        <div class="lock-top-meta">
+          <span class="status-pill" id="lock-device-badge">
+            <span class="material-symbols-rounded" style="font-size:14px;">lock</span>
+            <span id="lock-device-name">Pixel 10</span>
+          </span>
+          <button class="icon-btn" onclick="togglePowerSheet()" title="Power">
+            <span class="material-symbols-rounded">power_settings_new</span>
+          </button>
+        </div>
+
+        <div class="power-sheet" id="power-sheet">
+          <button class="m3-btn m3-btn-tonal" onclick="AndroidOS.rebootDevice(true)">
+            <span class="material-symbols-rounded" style="font-size:18px;">restart_alt</span>
+            <span id="lbl-restart">Neu starten</span>
+          </button>
+          <button class="m3-btn" style="background:var(--md-sys-color-error);color:var(--md-sys-color-on-error);" onclick="AndroidOS.powerOffDevice(true)">
+            <span class="material-symbols-rounded" style="font-size:18px;">power_settings_new</span>
+            <span id="lbl-poweroff">Ausschalten</span>
+          </button>
+        </div>
+
+        <div class="lock-clock-block">
+          <div class="lock-clock" id="lock-clock">--:--</div>
+          <div class="lock-date" id="lock-date"></div>
+          <div class="lock-pill-row" id="lock-chips"></div>
+        </div>
+
+        <div class="notif-stack" id="lock-notifications"></div>
+      </div>
+
+      <div>
+        <div class="pin-panel" id="pin-panel">
+          <div style="font-size:13px;font-weight:700;" id="pin-title">PIN eingeben</div>
+          <div class="pin-dots" id="pin-dots"></div>
+          <div id="pin-error" style="font-size:12px;color:var(--md-sys-color-error);min-height:16px;"></div>
+          <div class="pin-pad">
+            <button class="pin-key" onclick="pressPin('1')">1</button>
+            <button class="pin-key" onclick="pressPin('2')">2</button>
+            <button class="pin-key" onclick="pressPin('3')">3</button>
+            <button class="pin-key" onclick="pressPin('4')">4</button>
+            <button class="pin-key" onclick="pressPin('5')">5</button>
+            <button class="pin-key" onclick="pressPin('6')">6</button>
+            <button class="pin-key" onclick="pressPin('7')">7</button>
+            <button class="pin-key" onclick="pressPin('8')">8</button>
+            <button class="pin-key" onclick="pressPin('9')">9</button>
+            <button class="pin-key" onclick="clearPin()" style="font-size:12px;" id="lbl-clear">Löschen</button>
+            <button class="pin-key" onclick="pressPin('0')">0</button>
+            <button class="pin-key" onclick="backspacePin()">
+              <span class="material-symbols-rounded" style="font-size:20px;">backspace</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lock-bottom">
+          <a href="kamera.html" class="lock-circle-btn" title="Kamera">
+            <span class="material-symbols-rounded filled">photo_camera</span>
+          </a>
+
+          <button class="m3-btn" style="padding:14px 26px;" onclick="handleUnlockClick()">
+            <span class="material-symbols-rounded" style="font-size:20px;">lock_open</span>
+            <span id="lbl-unlock">Entsperren</span>
+          </button>
+
+          <button class="lock-circle-btn" onclick="AndroidOS.toggleQS(true)" title="Schnelleinstellungen">
+            <span class="material-symbols-rounded">tune</span>
+          </button>
+        </div>
+        <div style="text-align:center;font-size:12px;color:var(--md-sys-color-on-surface-variant);margin-top:10px;" id="lock-hint"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="system.js"></script>
+  <script>
+    AndroidOS.mountShell({ showGestureBar: false, isLockscreen: true });
+
+    let enteredPin = '';
+
+    function getLockPin() {
+      const st = AndroidOS.getState();
+      return String(st.lockPin || '').trim();
+    }
+
+    function renderLockUI() {
+      const st = AndroidOS.getState();
+      const now = new Date();
+      document.getElementById('lock-clock').textContent = AndroidOS.formatTime(now, st);
+      document.getElementById('lock-date').textContent = AndroidOS.formatDate(now, st);
+      document.getElementById('lock-device-name').textContent = st.deviceName || 'Pixel 10';
+      document.getElementById('lbl-unlock').textContent = AndroidOS.t('unlock', st);
+      document.getElementById('lbl-restart').textContent = AndroidOS.t('restart', st);
+      document.getElementById('lbl-poweroff').textContent = AndroidOS.t('powerOff', st);
+      document.getElementById('lbl-clear').textContent = AndroidOS.t('clear', st);
+      document.getElementById('pin-title').textContent = AndroidOS.t('unlockPinTitle', st);
+      document.getElementById('lock-hint').textContent = AndroidOS.t('unlockHint', st);
+
+      const openTasks = (st.tasks || []).filter(tItem => !tItem.done).length;
+      const eventCount = (st.calendarEvents || []).length;
+      const activeTimers = AndroidOS.getActiveTimers().filter(tItem => tItem.running || tItem.finished);
+
+      const chips = [];
+      if (st.userName) chips.push(`<span class="status-pill"><span class="material-symbols-rounded" style="font-size:14px;">person</span>${st.userName}</span>`);
+      chips.push(`<span class="status-pill"><span class="material-symbols-rounded" style="font-size:14px;">task_alt</span>${openTasks}</span>`);
+      chips.push(`<span class="status-pill"><span class="material-symbols-rounded" style="font-size:14px;">calendar_month</span>${eventCount}</span>`);
+      if (activeTimers.length > 0) {
+        chips.push(`<span class="status-pill"><span class="material-symbols-rounded" style="font-size:14px;">timer</span>${AndroidOS.formatSeconds(activeTimers[0].remaining)}</span>`);
+      }
+      document.getElementById('lock-chips').innerHTML = chips.join('');
+
+      const cards = [];
+      if (activeTimers.length > 0) {
+        const tm = activeTimers[0];
+        cards.push(`
+          <a href="uhr.html" class="notif-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="material-symbols-rounded filled" style="color:var(--md-sys-color-primary);">timer</span>
+              <div>
+                <div style="font-weight:700;font-size:14px;">${tm.label}</div>
+                <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);font-family:var(--font-mono);">${tm.finished ? AndroidOS.t('finished', st) : AndroidOS.formatSeconds(tm.remaining)}</div>
+              </div>
+            </div>
+            <span class="material-symbols-rounded">chevron_right</span>
+          </a>
+        `);
+      }
+      if (openTasks > 0) {
+        const nextTask = (st.tasks || []).find(tItem => !tItem.done);
+        cards.push(`
+          <a href="aufgaben.html" class="notif-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="material-symbols-rounded filled" style="color:var(--md-sys-color-primary);">task_alt</span>
+              <div>
+                <div style="font-weight:700;font-size:14px;">${nextTask ? nextTask.text : ''}</div>
+                <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${openTasks}</div>
+              </div>
+            </div>
+            <span class="material-symbols-rounded">chevron_right</span>
+          </a>
+        `);
+      }
+      if ((st.calendarEvents || []).length > 0) {
+        const ev = st.calendarEvents[0];
+        cards.push(`
+          <a href="kalender.html" class="notif-card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="material-symbols-rounded filled" style="color:var(--md-sys-color-primary);">event</span>
+              <div>
+                <div style="font-weight:700;font-size:14px;">${ev.title}</div>
+                <div style="font-size:12px;color:var(--md-sys-color-on-surface-variant);">${ev.date} · ${ev.time}</div>
+              </div>
+            </div>
+            <span class="material-symbols-rounded">chevron_right</span>
+          </a>
+        `);
+      }
+      document.getElementById('lock-notifications').innerHTML = cards.slice(0, 2).join('');
+    }
+
+    function completeUnlock() {
+      AndroidOS.markUnlocked();
+      window.location.href = 'start.html';
+    }
+
+    function handleUnlockClick() {
+      const pin = getLockPin();
+      if (!pin) {
+        completeUnlock();
+        return;
+      }
+      const panel = document.getElementById('pin-panel');
+      panel.classList.toggle('open');
+      renderPinDots();
+    }
+
+    function renderPinDots() {
+      const pin = getLockPin();
+      const len = Math.max(4, pin.length || 4);
+      const dots = document.getElementById('pin-dots');
+      dots.innerHTML = Array.from({ length: len }, (_, i) =>
+        `<div class="pin-dot ${i < enteredPin.length ? 'filled' : ''}"></div>`
+      ).join('');
+    }
+
+    function pressPin(digit) {
+      const pin = getLockPin();
+      document.getElementById('pin-error').textContent = '';
+      if (enteredPin.length >= Math.max(4, pin.length)) return;
+      enteredPin += digit;
+      renderPinDots();
+      if (enteredPin.length === pin.length) {
+        if (enteredPin === pin) {
+          completeUnlock();
+        } else {
+          document.getElementById('pin-error').textContent = AndroidOS.t('wrongPin');
+          enteredPin = '';
+          setTimeout(renderPinDots, 180);
+        }
+      }
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    }
+
+    function clearPin() {
+      enteredPin = '';
+      document.getElementById('pin-error').textContent = '';
+      renderPinDots();
+    }
+
+    function togglePowerSheet() {
+      document.getElementById('power-sheet').classList.toggle('open');
+    }
+
+    // Swipe right/up unlock support when no PIN is configured
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const surf = document.getElementById('lock-surface');
+    surf.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    surf.addEventListener('touchend', (e) => {
+      if (getLockPin()) return;
+      if (e.changedTouches.length > 0) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (dx > 85 || dy < -85) {
+          completeUnlock();
+        }
+      }
+    }, { passive: true });
+
+    renderLockUI();
+    setInterval(renderLockUI, 1000);
+  </script>
+</body>
+</html>

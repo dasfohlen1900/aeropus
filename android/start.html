@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start – Android</title>
+  <link rel="stylesheet" href="system.css">
+  <style>
+    .home-wrap {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 24px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .at-a-glance {
+      padding: 8px 6px;
+    }
+    .at-a-glance h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .at-a-glance-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 20px 14px;
+      margin-top: 12px;
+    }
+    .app-icon-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--md-sys-color-on-surface);
+      transition: transform 0.18s ease;
+    }
+    .app-icon-link:hover {
+      transform: translateY(-3px);
+    }
+    .app-icon-link:active {
+      transform: scale(0.94);
+    }
+    .app-squircle {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+    .app-squircle .material-symbols-rounded {
+      font-size: 31px;
+    }
+    .app-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface-variant);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .dock-bar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 30px;
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+  </style>
+</head>
+<body>
+  <div class="android-shell">
+    <div id="sys-status-bar" class="status-bar"></div>
+    <div id="sys-qs-root"></div>
+
+    <main class="home-wrap">
+      <div>
+        <div class="at-a-glance">
+          <h1 id="glance-date"></h1>
+          <a href="wetter.html" class="at-a-glance-sub" style="text-decoration:none;">
+            <span class="material-symbols-rounded filled" style="color:var(--md-sys-color-primary);font-size:20px;">partly_cloudy_day</span>
+            <span id="glance-weather">16 °C · Partly cloudy</span>
+          </a>
+        </div>
+
+        <div class="app-grid">
+          <a href="uhr.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);">
+              <span class="material-symbols-rounded filled">schedule</span>
+            </div>
+            <span class="app-label" data-app="clock">Uhr</span>
+          </a>
+
+          <a href="rechner.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);">
+              <span class="material-symbols-rounded filled">calculate</span>
+            </div>
+            <span class="app-label" data-app="calc">Rechner</span>
+          </a>
+
+          <a href="notizen.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded filled">edit_note</span>
+            </div>
+            <span class="app-label" data-app="notes">Notizen</span>
+          </a>
+
+          <a href="aufgaben.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);">
+              <span class="material-symbols-rounded filled">task_alt</span>
+            </div>
+            <span class="app-label" data-app="tasks">Aufgaben</span>
+          </a>
+
+          <a href="umrechner.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);">
+              <span class="material-symbols-rounded filled">straighten</span>
+            </div>
+            <span class="app-label" data-app="converter">Umrechner</span>
+          </a>
+
+          <a href="wetter.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded filled">partly_cloudy_day</span>
+            </div>
+            <span class="app-label" data-app="weather">Wetter</span>
+          </a>
+
+          <a href="kalender.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);">
+              <span class="material-symbols-rounded filled">calendar_month</span>
+            </div>
+            <span class="app-label" data-app="calendar">Kalender</span>
+          </a>
+
+          <a href="galerie.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);">
+              <span class="material-symbols-rounded filled">photo_library</span>
+            </div>
+            <span class="app-label" data-app="gallery">Galerie</span>
+          </a>
+
+          <a href="kamera.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded filled">photo_camera</span>
+            </div>
+            <span class="app-label" data-app="camera">Kamera</span>
+          </a>
+
+          <a href="musik.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);">
+              <span class="material-symbols-rounded filled">music_note</span>
+            </div>
+            <span class="app-label" data-app="music">Musik</span>
+          </a>
+
+          <a href="kontakte.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);">
+              <span class="material-symbols-rounded filled">contacts</span>
+            </div>
+            <span class="app-label" data-app="contacts">Kontakte</span>
+          </a>
+
+          
+          <a href="google.html" class="app-icon-link">
+            <div class="app-squircle" style="background:#D1E4FF;color:#001D36;">
+              <span class="material-symbols-rounded filled">search</span>
+            </div>
+            <span class="app-label">Google</span>
+          </a>
+
+          <a href="gemini.html" class="app-icon-link">
+            <div class="app-squircle" style="background:#E8DEF8;color:#1D192B;">
+              <span class="material-symbols-rounded filled">auto_awesome</span>
+            </div>
+            <span class="app-label">Gemini</span>
+          </a>
+
+          <a href="erdbeben.html" class="app-icon-link">
+            <div class="app-squircle" style="background:#FFDAD6;color:#410002;">
+              <span class="material-symbols-rounded filled">vibration</span>
+            </div>
+            <span class="app-label">Erdbeben</span>
+          </a>
+
+          <a href="error.html" class="app-icon-link">
+            <div class="app-squircle" style="background:#FFEDEA;color:#991B1B;">
+              <span class="material-symbols-rounded filled">error</span>
+            </div>
+            <span class="app-label">Fehler</span>
+          </a>
+
+          <a href="einstellungen.html" class="app-icon-link">
+            <div class="app-squircle" style="background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);">
+              <span class="material-symbols-rounded filled">settings</span>
+            </div>
+            <span class="app-label" data-app="settings">Einstellungen</span>
+          </a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <a href="kontakte.html" class="search-pill">
+          <span class="material-symbols-rounded" style="color:var(--md-sys-color-primary);">search</span>
+          <span id="search-label">Search apps, contacts, notes…</span>
+        </a>
+
+        <div class="dock-bar">
+          <a href="kontakte.html" class="app-icon-link" title="Contacts">
+            <div class="app-squircle" style="width:52px;height:52px;border-radius:18px;background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);">
+              <span class="material-symbols-rounded filled" style="font-size:25px;">call</span>
+            </div>
+          </a>
+          <a href="aufgaben.html" class="app-icon-link" title="Tasks">
+            <div class="app-squircle" style="width:52px;height:52px;border-radius:18px;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);">
+              <span class="material-symbols-rounded filled" style="font-size:25px;">task_alt</span>
+            </div>
+          </a>
+          <a href="kamera.html" class="app-icon-link" title="Camera">
+            <div class="app-squircle" style="width:52px;height:52px;border-radius:18px;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);">
+              <span class="material-symbols-rounded filled" style="font-size:25px;">photo_camera</span>
+            </div>
+          </a>
+          <a href="uhr.html" class="app-icon-link" title="Clock">
+            <div class="app-squircle" style="width:52px;height:52px;border-radius:18px;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);">
+              <span class="material-symbols-rounded filled" style="font-size:25px;">timer</span>
+            </div>
+          </a>
+          <a href="einstellungen.html" class="app-icon-link" title="Settings">
+            <div class="app-squircle" style="width:52px;height:52px;border-radius:18px;background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);">
+              <span class="material-symbols-rounded filled" style="font-size:25px;">settings</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <nav id="sys-gesture-nav" class="gesture-nav"></nav>
+  </div>
+
+  <script src="system.js"></script>
+  <script>AndroidOS.requireUnlocked(true);</script>
+  <script>
+    AndroidOS.mountShell();
+    const st = AndroidOS.getState();
+    const lang = AndroidOS.getLang(st);
+
+    const APP_NAMES = {
+      de: { clock: 'Uhr', calc: 'Rechner', notes: 'Notizen', tasks: 'Aufgaben', converter: 'Umrechner', weather: 'Wetter', calendar: 'Kalender', gallery: 'Galerie', camera: 'Kamera', music: 'Musik', contacts: 'Kontakte', settings: 'Einstellungen', weatherSub: '16 °C · Teils bewölkt', search: 'Apps, Kontakte & Notizen suchen…' },
+      en: { clock: 'Clock', calc: 'Calculator', notes: 'Notes', tasks: 'Tasks', converter: 'Converter', weather: 'Weather', calendar: 'Calendar', gallery: 'Gallery', camera: 'Camera', music: 'Music', contacts: 'Contacts', settings: 'Settings', weatherSub: '16 °C · Partly cloudy', search: 'Search apps, contacts & notes…' },
+      fr: { clock: 'Horloge', calc: 'Calculatrice', notes: 'Notes', tasks: 'Tâches', converter: 'Convertisseur', weather: 'Météo', calendar: 'Agenda', gallery: 'Galerie', camera: 'Caméra', music: 'Musique', contacts: 'Contacts', settings: 'Paramètres', weatherSub: '16 °C · Nuageux', search: 'Rechercher apps, contacts, notes…' },
+      es: { clock: 'Reloj', calc: 'Calculadora', notes: 'Notas', tasks: 'Tareas', converter: 'Conversor', weather: 'Clima', calendar: 'Calendario', gallery: 'Galería', camera: 'Cámara', music: 'Música', contacts: 'Contactos', settings: 'Ajustes', weatherSub: '16 °C · Parcialmente nublado', search: 'Buscar apps, contactos y notas…' },
+      ja: { clock: '時計', calc: '電卓', notes: 'メモ', tasks: 'タスク', converter: '単位変換', weather: '天気', calendar: 'カレンダー', gallery: 'ギャラリー', camera: 'カメラ', music: '音楽', contacts: '連絡先', settings: '設定', weatherSub: '16 °C · 晴れ時々くもり', search: 'アプリ・連絡先・メモを検索…' }
+    };
+
+    const labels = APP_NAMES[lang] || APP_NAMES.de;
+    document.getElementById('glance-date').textContent = AndroidOS.formatDate(new Date(), st);
+    document.getElementById('glance-weather').textContent = labels.weatherSub;
+    document.getElementById('search-label').textContent = labels.search;
+    document.querySelectorAll('.app-label[data-app]').forEach(el => {
+      const k = el.dataset.app;
+      if (labels[k]) el.textContent = labels[k];
+    });
+  </script>
+</body>
+</html>
