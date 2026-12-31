@@ -716,8 +716,6 @@ blockquote cite{
 
 /* ============================================================
    EXTRA-MODUL: MINESWEEPER + COACH
-   (eigenständiger Block, nutzt Grundfarben & Variablen des
-   Designsystems weiter, ergänzt aber spielspezifisches CSS)
    ============================================================ */
 
 .ms-app{
@@ -840,7 +838,7 @@ blockquote cite{
 .ms-cell.hint-safe{ box-shadow: inset 0 0 0 3px var(--color-success); }
 .ms-cell.hint-mine{ box-shadow: inset 0 0 0 3px var(--red-900); }
 
-/* Zahlenfarben (klassisch, für Erkennbarkeit bewusst nicht rein rot) */
+/* Zahlenfarben */
 .ms-n1{ color:#2563eb; }
 .ms-n2{ color:#16803d; }
 .ms-n3{ color:var(--red-800); }
@@ -957,26 +955,6 @@ blockquote cite{
       <h4>ULTRADrop</h4>
       <p>Fußballspiel angelehnt an bekannte Draft/Squad Builder.</p>
     </a>
-    <!--<a href="#" class="card" style="display:block;">
-      <div class="card-icon">▸</div>
-      <h4>Spieltitel 3</h4>
-      <p>Kurze Beschreibung des Spiels oder Projekts hier einfügen.</p>
-    </a>
-    <a href="#" class="card" style="display:block;">
-      <div class="card-icon">▸</div>
-      <h4>Spieltitel 4</h4>
-      <p>Kurze Beschreibung des Spiels oder Projekts hier einfügen.</p>
-    </a>
-    <a href="#" class="card" style="display:block;">
-      <div class="card-icon">▸</div>
-      <h4>Spieltitel 5</h4>
-      <p>Kurze Beschreibung des Spiels oder Projekts hier einfügen.</p>
-    </a>
-    <a href="#" class="card card--accent" style="display:block;">
-      <div class="card-icon">★</div>
-      <h4>Spieltitel 6</h4>
-      <p>Kurze Beschreibung des Spiels oder Projekts hier einfügen.</p>
-    </a>-->
   </div>
 </section>
 
@@ -1044,7 +1022,7 @@ blockquote cite{
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Aeropus</div>
-      <p>Meine persönliche Seite — Produktivität, Games, Code und mehr an einem Ort.</p>
+      <p>Meine persönliche Seite — Produktivität, Games, Code und mehr an einem Ort. (C) Aeropus 2023–<span class="js-year">2027</span></p>
     </div>
     <div class="footer-col">
       <h6>Navigation</h6>
@@ -1066,7 +1044,7 @@ blockquote cite{
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Aeropus. Alle Rechte vorbehalten.</span>
+    <span>© <span class="js-year">2027</span> Aeropus. Alle Rechte vorbehalten.</span>
     <span>Gebaut mit Raleway, Playfair Display &amp; Barlow.</span>
   </div>
 </footer>
@@ -1076,6 +1054,10 @@ blockquote cite{
 
 
 <script>
+  document.querySelectorAll('.js-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+
   const burgerBtn = document.getElementById('burgerBtn');
   const mainNav = document.getElementById('mainNav');
   burgerBtn.addEventListener('click', () => {
@@ -1138,7 +1120,7 @@ blockquote cite{
 
     let diff = 'easy';
     let rows, cols, mineCount;
-    let grid = [];          // { mine, revealed, flagged, adjacent }
+    let grid = [];
     let firstClick = true;
     let gameOver = false;
     let flagMode = false;
@@ -1321,7 +1303,7 @@ blockquote cite{
       timerEl.textContent = '0';
       buildGrid();
       renderBoard();
-      setCoach('Neue Runde! Deckt dein erster Klick ist immer sicher — leg los.');
+      setCoach('Neue Runde! Dein erster Klick ist immer sicher — leg los.');
     }
 
     /* ---------- Coach-Logik ---------- */
@@ -1336,7 +1318,6 @@ blockquote cite{
       if(gameOver){ setCoach('Die Runde ist vorbei — starte neu für einen weiteren Hinweis.'); return; }
       if(firstClick){ setCoach('Mach zuerst einen Klick, dann kann ich das Feld analysieren.'); return; }
 
-      // 1) Sichere Felder finden: aufgedeckte Zahl == Anzahl geflaggter Nachbarn -> restliche Nachbarn sind sicher
       for(let r=0;r<rows;r++){
         for(let c=0;c<cols;c++){
           const cell = grid[r][c];
@@ -1353,7 +1334,6 @@ blockquote cite{
         }
       }
 
-      // 2) Minenfelder finden: Zahl == Anzahl aller verdeckten Nachbarn (auch ungeflaggt) -> alle sind Minen
       for(let r=0;r<rows;r++){
         for(let c=0;c<cols;c++){
           const cell = grid[r][c];
