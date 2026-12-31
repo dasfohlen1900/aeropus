@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LS Text — Google Fonts Specimen (v4.007, TTF)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&family=Inter:wght@300;400;500;600;700;800&family=Barlow:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'LS Text';
+    src: local('LS Text'),
+         url('./fonts/LSText-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'LS Text';
+    src: local('LS Text Bold'),
+         url('./fonts/LSText-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --surface-hover: #f1f3f4;
+    --border: #dadce0;
+    --border-light: #e8eaed;
+    --text: #202124;
+    --text-muted: #5f6368;
+    --primary: #1a73e8;
+    --primary-hover: #1557b0;
+    --primary-soft: #e8f0fe;
+    --chip-bg: #f1f3f4;
+
+    --font-specimen: 'LS Text', 'Barlow', 'Inter', system-ui, sans-serif;
+    --font-ui: 'Google Sans Flex', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #202124;
+    --surface: #292a2d;
+    --surface-hover: #35363a;
+    --border: #5f6368;
+    --border-light: #3c4043;
+    --text: #e8eaed;
+    --text-muted: #9aa0a6;
+    --primary: #8ab4f8;
+    --primary-hover: #aecbfa;
+    --primary-soft: rgba(138, 180, 248, 0.14);
+    --chip-bg: #303134;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-ui);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    gap: 16px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: -0.01em;
+  }
+  .brand strong { color: var(--text); font-weight: 700; }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease, color .15s ease;
+  }
+  .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+  .btn-outline {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .btn-outline:hover { background: var(--surface-hover); border-color: var(--primary); }
+  .btn-primary {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .15s ease, transform .1s ease;
+  }
+  [data-theme="dark"] .btn-primary { color: #202124; }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+  }
+
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .hero h1 {
+    font-family: var(--font-specimen);
+    font-size: clamp(3rem, 6vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .hero-meta {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+  .hero-meta strong { color: var(--text); font-weight: 600; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--chip-bg);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+  .chip.active-ttf {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid var(--border-light);
+    margin: 24px 0 32px;
+    overflow-x: auto;
+  }
+  .tab {
+    background: none;
+    border: none;
+    padding: 14px 4px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+  }
+  .tab.active { color: var(--primary); }
+  .tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--primary);
+  }
+
+  .tester-toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 16px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .tester-toolbar { grid-template-columns: 1fr; } }
+  .tester-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    outline: none;
+    padding: 6px 0;
+  }
+  .slider-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .slider-group input[type="range"] {
+    accent-color: var(--primary);
+    width: 110px;
+    cursor: pointer;
+  }
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  .feature-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .feat-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .feat-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .specimen-list { display: flex; flex-direction: column; }
+  .specimen-row {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border-light);
+    display: grid;
+    gap: 12px;
+  }
+  .specimen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .specimen-head strong { color: var(--text); font-weight: 600; margin-right: 8px; }
+  .specimen-sample {
+    font-family: var(--font-specimen);
+    font-size: 40px;
+    line-height: 1.25;
+    outline: none;
+    word-break: break-word;
+    cursor: text;
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin-left: -4px;
+  }
+  .specimen-sample:focus { background: var(--primary-soft); }
+
+  .glyph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 10px;
+  }
+  .glyph-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .glyph-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-1px);
+  }
+  .glyph-char {
+    font-family: var(--font-specimen);
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .glyph-code {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+  }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .info-card h2 { font-size: 1.2rem; font-weight: 600; }
+  .info-card p { color: var(--text-muted); font-size: 0.94rem; line-height: 1.65; }
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .license-box {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    max-height: 220px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .spec-table td { padding: 10px 0; border-bottom: 1px solid var(--border-light); }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table td:first-child { color: var(--text-muted); width: 42%; }
+  .spec-table td:last-child { font-weight: 500; text-align: right; }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #202124;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Aeropus <strong>Fonts</strong></span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <label class="btn-outline" for="ttfFileInput" title="Lokale .ttf-Dateien direkt in die Vorschau laden">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      TTF laden
+    </label>
+    <input type="file" id="ttfFileInput" accept=".ttf,font/ttf" multiple class="hidden">
+    <button class="icon-btn" id="themeBtn" aria-label="Dark Mode umschalten" title="Design wechseln">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="btn-primary" id="copyCssBtn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      @font-face kopieren
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>LS Text</h1>
+      <p class="hero-meta">Version <strong>4.007</strong> · Build <strong>16-4-2026</strong> · Basis: <strong>DINish</strong> · Autor: <strong>Lukas</strong> · Lizenz: <strong>SIL OFL 1.1</strong></p>
+    </div>
+    <div class="chip-row">
+      <span class="chip active-ttf" id="ttfStatusChip">TTF: Fallback aktiv</span>
+      <span class="chip">v4.007</span>
+      <span class="chip">TrueType (.ttf)</span>
+      <span class="chip">SIL OFL 1.1</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="specimen" type="button">Schriftprobe</button>
+    <button class="tab" data-tab="glyphs" type="button">Glyphen</button>
+    <button class="tab" data-tab="about" type="button">TTF, Features &amp; Lizenz</button>
+  </nav>
+
+  <section id="tab-specimen">
+    <div class="tester-toolbar">
+      <input type="text" id="testerInput" class="tester-input" value="Franz jagt im Taxi quer durch Nordhorn — 1/2 3/4 1234567890 АБВГД" placeholder="Eigenen Text eingeben…">
+      <div class="slider-group">
+        <label for="sizeSlider">Größe</label>
+        <input type="range" id="sizeSlider" min="16" max="88" value="40">
+        <span class="slider-val" id="sizeVal">40px</span>
+      </div>
+      <div class="slider-group">
+        <label for="trackSlider">Laufweite</label>
+        <input type="range" id="trackSlider" min="-5" max="10" value="0" step="0.5">
+        <span class="slider-val" id="trackVal">0.0</span>
+      </div>
+    </div>
+
+    <div class="feature-bar" id="featureBar" aria-label="OpenType-Features">
+      <button class="feat-btn active" data-feat="liga" type="button">liga</button>
+      <button class="feat-btn" data-feat="locl" type="button">locl</button>
+      <button class="feat-btn" data-feat="onum" type="button">onum</button>
+      <button class="feat-btn" data-feat="lnum" type="button">lnum</button>
+      <button class="feat-btn" data-feat="pnum" type="button">pnum</button>
+      <button class="feat-btn" data-feat="tnum" type="button">tnum</button>
+      <button class="feat-btn" data-feat="frac" type="button">frac</button>
+      <button class="feat-btn" data-feat="sups" type="button">sups</button>
+      <button class="feat-btn" data-feat="ss01" type="button">ss01</button>
+      <button class="feat-btn" data-feat="ss02" type="button">ss02</button>
+    </div>
+
+    <div class="specimen-list" id="specimenList"></div>
+  </section>
+
+  <section id="tab-glyphs" class="hidden">
+    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">Klicke auf eine Glyphe, um das Zeichen in die Zwischenablage zu kopieren.</p>
+    <div class="glyph-grid" id="glyphGrid"></div>
+  </section>
+
+  <section id="tab-about" class="hidden">
+    <div class="about-grid">
+      <div class="info-card">
+        <h2>TTF-Einbindung &amp; SIL OFL 1.1</h2>
+        <p><strong>LS Text</strong> (Regular &amp; Bold, Version <code>4.007</code>, erstellt in FontForge am <code>16-4-2026</code>) basiert auf dem <strong>DINish</strong>-Projekt und steht unter der <strong>SIL Open Font License, Version 1.1</strong>.</p>
+        <div class="code-block">@font-face {
+  font-family: 'LS Text';
+  src: local('LS Text'),
+       url('./fonts/LSText-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LS Text';
+  src: local('LS Text Bold'),
+       url('./fonts/LSText-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}</div>
+        <div class="license-box">Copyright 2021-2024 The DINish Project Authors (https://github.com/playbeing/dinish)
+Copyright 2021-2024 lukas
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Permission is hereby granted, free of charge, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software under OFL 1.1 conditions. Neither the Font Software nor any of its individual components may be sold by itself.</div>
+      </div>
+
+      <div class="info-card">
+        <h2>Metadaten &amp; Tabellen</h2>
+        <table class="spec-table">
+          <tr><td>Familie</td><td>LS Text</td></tr>
+          <tr><td>Schnitte</td><td>Regular (400), Bold (700)</td></tr>
+          <tr><td>Version</td><td>4.007</td></tr>
+          <tr><td>Build-Datum</td><td>16-4-2026</td></tr>
+          <tr><td>Werkzeug</td><td>FontForge</td></tr>
+          <tr><td>Basis</td><td>DINish (Playbeing)</td></tr>
+          <tr><td>OpenType-Tabellen</td><td>GDEF, GPOS, GSUB, OS/2, cmap, glyf, kern, mark</td></tr>
+          <tr><td>OT-Features</td><td>liga, locl, onum, lnum, pnum, tnum, frac, sups, ss01, ss02</td></tr>
+          <tr><td>Lizenz</td><td>SIL OFL 1.1</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Kopiert!</div>
+
+<script>
+  const styles = [
+    { label: 'Regular 400', weight: 400, style: 'normal' },
+    { label: 'Bold 700', weight: 700, style: 'normal' },
+    { label: 'Regular 400 (Browser-Italic)', weight: 400, style: 'italic' },
+    { label: 'Bold 700 (Browser-Italic)', weight: 700, style: 'italic' }
+  ];
+
+  const specimenList = document.getElementById('specimenList');
+  const testerInput = document.getElementById('testerInput');
+  const sizeSlider = document.getElementById('sizeSlider');
+  const sizeVal = document.getElementById('sizeVal');
+  const trackSlider = document.getElementById('trackSlider');
+  const trackVal = document.getElementById('trackVal');
+
+  const activeFeatures = new Set(['liga']);
+
+  function featureCss() {
+    const all = ['liga','locl','onum','lnum','pnum','tnum','frac','sups','ss01','ss02'];
+    return all.map(f => `"${f}" ${activeFeatures.has(f) ? 1 : 0}`).join(', ');
+  }
+
+  function renderSpecimens() {
+    specimenList.innerHTML = '';
+    styles.forEach(s => {
+      const row = document.createElement('div');
+      row.className = 'specimen-row';
+      row.innerHTML = `
+        <div class="specimen-head">
+          <div><strong>${s.label}</strong><span>LS Text (v4.007, .ttf)</span></div>
+          <span class="row-px">${sizeSlider.value}px</span>
+        </div>
+        <div class="specimen-sample" contenteditable="true" spellcheck="false"
+             style="font-weight:${s.weight};font-style:${s.style};font-size:${sizeSlider.value}px;letter-spacing:${trackSlider.value * 0.01}em;font-feature-settings:${featureCss()};">
+          ${testerInput.value}
+        </div>
+      `;
+      specimenList.appendChild(row);
+    });
+  }
+  renderSpecimens();
+
+  testerInput.addEventListener('input', () => {
+    document.querySelectorAll('.specimen-sample').forEach(el => {
+      el.textContent = testerInput.value;
+    });
+  });
+
+  sizeSlider.addEventListener('input', () => {
+    sizeVal.textContent = sizeSlider.value + 'px';
+    document.querySelectorAll('.specimen-sample').forEach(el => el.style.fontSize = sizeSlider.value + 'px');
+    document.querySelectorAll('.row-px').forEach(el => el.textContent = sizeSlider.value + 'px');
+  });
+
+  trackSlider.addEventListener('input', () => {
+    const val = Number(trackSlider.value);
+    trackVal.textContent = val.toFixed(1);
+    document.querySelectorAll('.specimen-sample').forEach(el => el.style.letterSpacing = (val * 0.01) + 'em');
+  });
+
+  document.querySelectorAll('.feat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.feat;
+      if (activeFeatures.has(f)) activeFeatures.delete(f);
+      else activeFeatures.add(f);
+      btn.classList.toggle('active', activeFeatures.has(f));
+      const css = featureCss();
+      document.querySelectorAll('.specimen-sample').forEach(el => el.style.fontFeatureSettings = css);
+    });
+  });
+
+  const ttfInput = document.getElementById('ttfFileInput');
+  const ttfChip = document.getElementById('ttfStatusChip');
+  ttfInput.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let loaded = 0;
+    for (const file of files) {
+      try {
+        const buffer = await file.arrayBuffer();
+        const isBold = /bold|700/i.test(file.name);
+        const isItalic = /italic|oblique/i.test(file.name);
+        const face = new FontFace('LS Text', buffer, {
+          weight: isBold ? '700' : '400',
+          style: isItalic ? 'italic' : 'normal'
+        });
+        await face.load();
+        document.fonts.add(face);
+        loaded++;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    if (loaded > 0) {
+      ttfChip.textContent = `TTF geladen (${loaded})`;
+      showToast(`${loaded} TTF-Datei(en) in LS Text aktiviert`);
+    }
+  });
+
+  const glyphSet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜabcdefghijklmnopqrstuvwxyzäöüß0123456789.,:;!?€$%&@#+-*/=()[]{}<>«»–—„“АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя';
+  const glyphGrid = document.getElementById('glyphGrid');
+  for (const ch of glyphSet) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'glyph-card';
+    const hex = ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0');
+    card.innerHTML = `<span class="glyph-char">${ch}</span><span class="glyph-code">U+${hex}</span>`;
+    card.addEventListener('click', () => {
+      navigator.clipboard?.writeText(ch);
+      showToast(`„${ch}“ (U+${hex}) kopiert`);
+    });
+    glyphGrid.appendChild(card);
+  }
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      ['specimen', 'glyphs', 'about'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden', id !== target);
+      });
+    });
+  });
+
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  document.getElementById('copyCssBtn').addEventListener('click', () => {
+    const css = `@font-face {\n  font-family: 'LS Text';\n  src: local('LS Text'), url('./fonts/LSText-Regular.ttf') format('truetype');\n  font-weight: 400;\n  font-style: normal;\n  font-display: swap;\n}\n@font-face {\n  font-family: 'LS Text';\n  src: local('LS Text Bold'), url('./fonts/LSText-Bold.ttf') format('truetype');\n  font-weight: 700;\n  font-style: normal;\n  font-display: swap;\n}`;
+    navigator.clipboard?.writeText(css);
+    showToast('@font-face (TTF) kopiert');
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+</script>
+</body>
+</html>
