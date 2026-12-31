@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -104,44 +103,12 @@ h1,h2,h3,h4,h5,h6{
   letter-spacing:-0.01em;
 }
 
-h1{
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight:800;
-  letter-spacing:-0.02em;
-}
-
-h2{
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-  font-weight:700;
-}
-
-h3{
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight:700;
-  color: var(--ink-900);
-}
-
-h4{
-  font-size:1.35rem;
-  font-weight:600;
-  color: var(--ink-900);
-}
-
-h5{
-  font-size:1.1rem;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  color: var(--color-accent);
-}
-
-h6{
-  font-size:0.85rem;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:0.14em;
-  color: var(--ink-500);
-}
+h1{ font-size: clamp(2.4rem, 5vw, 4rem); font-weight:800; letter-spacing:-0.02em; }
+h2{ font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight:700; }
+h3{ font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight:700; color: var(--ink-900); }
+h4{ font-size:1.35rem; font-weight:600; color: var(--ink-900); }
+h5{ font-size:1.1rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color: var(--color-accent); }
+h6{ font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color: var(--ink-500); }
 
 .eyebrow{
   font-family:var(--font-sans);
@@ -159,18 +126,8 @@ h6{
    ============================================================ */
 
 p{ color:var(--color-text); font-size:1rem; max-width:65ch; }
-
-.lead{
-  font-size:1.2rem;
-  color:var(--ink-700);
-  font-weight:400;
-}
-
+.lead{ font-size:1.2rem; color:var(--ink-700); font-weight:400; }
 .text-muted{ color:var(--color-text-muted); }
-
-.text-serif{
-  font-family: var(--font-serif);
-}
 
 a.link{
   color:var(--color-primary);
@@ -181,58 +138,13 @@ a.link{
 }
 a.link:hover{ border-color:var(--color-primary); color:var(--color-primary-hover); }
 
-hr.divider{
-  border:none;
-  height:1px;
-  background:linear-gradient(90deg, var(--red-300), transparent);
-  margin:2.5rem 0;
-}
-
 /* ============================================================
-   ZITATE
-   ============================================================ */
-
-blockquote{
-  font-family: var(--font-serif);
-  font-style:italic;
-  font-size:1.5rem;
-  line-height:1.5;
-  color:var(--ink-900);
-  position:relative;
-  padding:1rem 0 1rem 2.2rem;
-  border-left:4px solid var(--color-primary);
-  margin:2rem 0;
-}
-blockquote::before{
-  content:"\201C";
-  font-family:var(--font-serif);
-  font-size:4.5rem;
-  color:var(--red-200);
-  position:absolute;
-  left:-0.15em;
-  top:-0.6rem;
-  line-height:1;
-  z-index:0;
-}
-blockquote cite{
-  display:block;
-  font-family:var(--font-sans);
-  font-style:normal;
-  font-weight:600;
-  font-size:0.85rem;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
-  color:var(--color-accent);
-  margin-top:0.9rem;
-}
-
-/* ============================================================
-   KARTEN
+   KARTEN & ONBOARDING
    ============================================================ */
 
 .card-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
   gap:1.5rem;
 }
 
@@ -243,13 +155,16 @@ blockquote cite{
   padding:1.8rem;
   box-shadow:var(--shadow-sm);
   transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  display:flex;
+  flex-direction:column;
+  gap:0.7rem;
 }
 .card:hover{
   transform:translateY(-5px);
   box-shadow:var(--shadow-md);
   border-color:var(--red-300);
 }
-.card h4{ margin-bottom:0.5rem; color:var(--color-primary); }
+.card h4{ color:var(--color-primary); }
 .card p{ font-size:0.95rem; color:var(--ink-500); }
 .card .card-icon{
   width:44px; height:44px;
@@ -257,9 +172,8 @@ blockquote cite{
   background:var(--red-100);
   color:var(--color-primary);
   display:flex; align-items:center; justify-content:center;
-  font-size:1.3rem;
-  margin-bottom:1rem;
 }
+.card .card-footer{ margin-top:auto; padding-top:0.6rem; }
 
 .card--accent{
   background: linear-gradient(155deg, var(--color-primary), var(--red-950));
@@ -268,6 +182,29 @@ blockquote cite{
 }
 .card--accent h4, .card--accent p{ color:var(--paper-100); }
 .card--accent .card-icon{ background:rgba(255,255,255,0.15); color:#fff; }
+.card--accent a.link{ color:#fff; border-color:rgba(255,255,255,0.45); }
+
+.step-tag{
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--color-accent);
+}
+
+.onboarding-bar{
+  margin-top:2rem;
+  padding:1.4rem 1.8rem;
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  box-shadow:var(--shadow-sm);
+}
 
 /* ============================================================
    BUTTONS
@@ -288,179 +225,13 @@ blockquote cite{
   letter-spacing:0.01em;
 }
 
-.btn-primary{
-  background:var(--color-primary);
-  color:#fff;
-  box-shadow:var(--shadow-sm);
-}
+.btn-primary{ background:var(--color-primary); color:#fff; box-shadow:var(--shadow-sm); }
 .btn-primary:hover{ background:var(--color-primary-hover); transform:translateY(-2px); box-shadow:var(--shadow-md); }
 
-.btn-secondary{
-  background:var(--red-100);
-  color:var(--color-primary);
-}
-.btn-secondary:hover{ background:var(--red-200); transform:translateY(-2px); }
-
-.btn-outline{
-  background:transparent;
-  border-color:var(--color-primary);
-  color:var(--color-primary);
-}
+.btn-outline{ background:transparent; border-color:var(--color-primary); color:var(--color-primary); }
 .btn-outline:hover{ background:var(--color-primary); color:#fff; }
 
-.btn-ghost{
-  background:transparent;
-  color:var(--ink-700);
-}
-.btn-ghost:hover{ background:var(--paper-300); }
-
 .btn-sm{ padding:0.55rem 1.15rem; font-size:0.85rem; }
-.btn-lg{ padding:1.05rem 2.2rem; font-size:1.05rem; }
-
-.btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none !important; }
-
-/* ============================================================
-   BUBBLES / PILLS / TAGS
-   ============================================================ */
-
-.bubble{
-  display:inline-flex;
-  align-items:center;
-  gap:0.4rem;
-  font-size:0.82rem;
-  font-weight:600;
-  padding:0.45rem 1rem;
-  border-radius:var(--radius-pill);
-  background:var(--red-100);
-  color:var(--color-primary);
-  border:1px solid var(--red-200);
-}
-
-.bubble--solid{ background:var(--color-primary); color:#fff; border-color:var(--color-primary); }
-.bubble--outline{ background:transparent; border:1.5px solid var(--color-primary); color:var(--color-primary); }
-.bubble--muted{ background:var(--paper-300); color:var(--ink-500); border-color:var(--paper-300); }
-
-.bubble-dot{
-  width:7px; height:7px; border-radius:50%; background:currentColor;
-}
-
-.bubble-row{ display:flex; flex-wrap:wrap; gap:0.6rem; }
-
-/* ============================================================
-   BADGES (Extra)
-   ============================================================ */
-
-.badge{
-  display:inline-block;
-  font-size:0.7rem;
-  font-weight:700;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
-  padding:0.25rem 0.55rem;
-  border-radius:var(--radius-sm);
-  background:var(--color-primary);
-  color:#fff;
-  vertical-align:middle;
-}
-.badge--soft{ background:var(--red-100); color:var(--color-primary); }
-
-/* ============================================================
-   INLINE ALERTS (Extra)
-   ============================================================ */
-
-.alert{
-  display:flex;
-  gap:0.9rem;
-  align-items:flex-start;
-  padding:1rem 1.2rem;
-  border-radius:var(--radius-md);
-  border-left:4px solid var(--color-primary);
-  background:var(--red-50);
-  font-size:0.92rem;
-}
-.alert strong{ display:block; margin-bottom:0.15rem; color:var(--color-primary); }
-.alert-icon{ font-weight:800; font-size:1.1rem; line-height:1.4; flex-shrink:0; }
-
-.alert--error{ border-color:var(--color-primary); background:var(--red-50); }
-.alert--error strong{ color:var(--color-primary); }
-
-.alert--warning{ border-color:var(--color-warning); background:var(--color-warning-bg); }
-.alert--warning strong{ color:var(--color-warning); }
-
-.alert--success{ border-color:var(--color-success); background:var(--color-success-bg); }
-.alert--success strong{ color:var(--color-success); }
-
-.alert--info{ border-color:var(--red-400); background:var(--paper-200); }
-.alert--info strong{ color:var(--red-700); }
-
-.alert--neutral{ border-color:var(--ink-300); background:var(--paper-200); }
-.alert--neutral strong{ color:var(--ink-700); }
-
-/* ============================================================
-   FORMULARFELDER (Extra)
-   ============================================================ */
-
-.field{ display:flex; flex-direction:column; gap:0.4rem; max-width:360px; }
-.field label{ font-family:var(--font-footer); font-size:0.85rem; font-weight:600; color:var(--ink-700); }
-.field-hint{ font-family:var(--font-footer); font-size:0.78rem; color:var(--ink-500); }
-.field input, .field textarea, .field select{
-  font-family:var(--font-footer);
-  padding:0.75rem 1rem;
-  border-radius:var(--radius-sm);
-  border:1.5px solid var(--red-200);
-  background:#fff;
-  font-size:0.95rem;
-  color:var(--color-text);
-  transition:.2s ease;
-  width:100%;
-}
-.field input:focus, .field textarea:focus, .field select:focus{
-  outline:none;
-  border-color:var(--color-primary);
-  box-shadow:0 0 0 3px var(--red-100);
-}
-.field textarea{ resize:vertical; min-height:100px; font-family:var(--font-footer); }
-.field input:disabled, .field select:disabled{ background:var(--paper-300); color:var(--ink-300); cursor:not-allowed; }
-.field input.invalid, .field select.invalid{ border-color:var(--color-primary); box-shadow:0 0 0 3px var(--red-100); }
-.field-error{ font-family:var(--font-footer); font-size:0.78rem; color:var(--color-primary); font-weight:600; }
-
-/* Checkbox & Radio */
-.check-row{ display:flex; align-items:center; gap:0.6rem; font-family:var(--font-footer); font-size:0.92rem; color:var(--ink-700); }
-.check-row input[type="checkbox"], .check-row input[type="radio"]{
-  width:18px; height:18px;
-  accent-color:var(--color-primary);
-  cursor:pointer;
-}
-
-/* Toggle Switch */
-.switch{ position:relative; display:inline-block; width:44px; height:24px; }
-.switch input{ opacity:0; width:0; height:0; }
-.switch-track{
-  position:absolute; inset:0; background:var(--red-200); border-radius:var(--radius-pill);
-  cursor:pointer; transition:.25s ease;
-}
-.switch-track::before{
-  content:""; position:absolute; height:18px; width:18px; left:3px; top:3px;
-  background:#fff; border-radius:50%; transition:.25s ease; box-shadow:var(--shadow-sm);
-}
-.switch input:checked + .switch-track{ background:var(--color-primary); }
-.switch input:checked + .switch-track::before{ transform:translateX(20px); }
-
-/* Custom Select / Dropdown */
-.select-wrap{ position:relative; }
-.select-wrap select{ appearance:none; -webkit-appearance:none; padding-right:2.6rem; cursor:pointer; }
-.select-wrap::after{
-  content:"▾";
-  position:absolute; right:1rem; top:50%; transform:translateY(-50%);
-  color:var(--color-primary); pointer-events:none; font-size:0.85rem;
-}
-
-/* Range Slider */
-.field input[type="range"]{
-  padding:0; border:none; background:transparent; accent-color:var(--color-primary); height:auto;
-}
-
-.form-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem; max-width:820px; }
 
 /* ============================================================
    TOASTS — unten rechts
@@ -474,7 +245,7 @@ blockquote cite{
   flex-direction:column;
   gap:0.8rem;
   z-index:999;
-  width:min(340px, 88vw);
+  width:min(360px, 88vw);
 }
 
 .toast{
@@ -518,7 +289,7 @@ blockquote cite{
 .toast--info .toast-icon{ background:var(--red-100); color:var(--color-primary); }
 
 /* ============================================================
-   HEADER
+   HEADER, HERO, SECTIONS, FOOTER
    ============================================================ */
 
 .site-header{
@@ -548,7 +319,6 @@ blockquote cite{
   font-weight:700;
   font-size:1.5rem;
   color:var(--color-primary);
-  letter-spacing:0.01em;
   display:flex;
   align-items:center;
   gap:0.5rem;
@@ -577,10 +347,8 @@ blockquote cite{
   background:var(--color-primary);
   transition:width .25s ease;
 }
-.main-nav a:hover{ color:var(--color-primary); }
-.main-nav a:hover::after{ width:100%; }
-.main-nav a.active{ color:var(--color-primary); }
-.main-nav a.active::after{ width:100%; }
+.main-nav a:hover, .main-nav a.active{ color:var(--color-primary); }
+.main-nav a:hover::after, .main-nav a.active::after{ width:100%; }
 
 .burger{
   display:none;
@@ -592,17 +360,11 @@ blockquote cite{
   padding:0.5rem;
   z-index:600;
 }
-.burger span{
-  width:24px; height:2.5px;
-  background:var(--color-primary);
-  border-radius:2px;
-  transition:.3s ease;
-}
+.burger span{ width:24px; height:2.5px; background:var(--color-primary); border-radius:2px; transition:.3s ease; }
 .burger.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
 .burger.open span:nth-child(2){ opacity:0; }
 .burger.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
 
-/* Mobile Nav */
 @media (max-width: 860px){
   .main-nav{
     position:fixed;
@@ -624,14 +386,10 @@ blockquote cite{
   .burger{ display:flex; }
 }
 
-/* ============================================================
-   HERO
-   ============================================================ */
-
 .hero{
   max-width:1200px;
   margin:0 auto;
-  padding:5.5rem 2rem 4rem;
+  padding:5.5rem 2rem 3.5rem;
   display:grid;
   gap:1.6rem;
   text-align:center;
@@ -640,23 +398,9 @@ blockquote cite{
 .hero p.lead{ max-width:52ch; }
 .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:0.6rem; }
 
-/* ============================================================
-   SECTIONS
-   ============================================================ */
-
-.section{
-  max-width:1200px;
-  margin:0 auto;
-  padding:4rem 2rem;
-}
-.section-head{ margin-bottom:2.2rem; max-width:60ch; }
-.section-head p{ color:var(--ink-500); }
-
-.section-alt{ background:var(--paper-200); }
-
-/* ============================================================
-   FOOTER
-   ============================================================ */
+.section{ max-width:1200px; margin:0 auto; padding:3.5rem 2rem; }
+.section-head{ margin-bottom:2.2rem; max-width:62ch; }
+.section-head p{ color:var(--ink-500); margin-top:0.6rem; }
 
 .site-footer{
   font-family: var(--font-footer);
@@ -701,20 +445,8 @@ blockquote cite{
   color:var(--red-200);
 }
 
-@media (max-width:760px){
-  .footer-inner{ grid-template-columns:1fr 1fr; }
-}
-@media (max-width:480px){
-  .footer-inner{ grid-template-columns:1fr; }
-}
-
-/* ============================================================
-   UTILITIES
-   ============================================================ */
-
-.stack{ display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
-.mt-lg{ margin-top:2.5rem; }
-
+@media (max-width:760px){ .footer-inner{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .footer-inner{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -737,19 +469,79 @@ blockquote cite{
   </div>
 </header>
 
-
 <!-- ============================== HERO ============================== -->
 <section class="hero">
   <span class="eyebrow">AEROPUS-Startseite</span>
-  <h1>Hezlich willkommen<br>auf meiner Seite!</h1>
+  <h1>Herzlich willkommen<br>auf meiner Seite!</h1>
   <p class="lead">Moin Leute!<br>Auf dieser Seite sind all meine Werke zusammengefasst. Klick' auf einen der Menüpunkte und leg' los.</p>
   <div class="hero-actions">
-    <a href="#onboarding"><button class="btn btn-primary">Starten</button></a>
-    <a href="/mehr"><button class="btn btn-outline">Mehr</button></a>
+    <a href="#onboarding" class="btn btn-primary">Starten</a>
+    <a href="/mehr" class="btn btn-outline">Mehr</a>
   </div>
 </section>
-<section id="onboarding">
-  
+
+<!-- ============================== ONBOARDING ============================== -->
+<section class="section" id="onboarding">
+  <div class="section-head">
+    <span class="eyebrow">Schnellstart</span>
+    <h2>In drei Schritten durchs Universum</h2>
+    <p>Kein Build-Tool, kein Abo – direkt rein in Tools, Welten und Eigenkreationen.</p>
+  </div>
+
+  <div class="card-grid">
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 17l6-6-6-6M12 19h8"/>
+        </svg>
+      </div>
+      <span class="step-tag">Schritt 01 · Tools</span>
+      <h4>Produktivität &amp; Editor</h4>
+      <p>KlassenBlatt Editor, VilloChat und Single-File-Helfer für den Alltag – schlank und lokal nutzbar.</p>
+      <div class="card-footer">
+        <a href="/productivity" class="link">Zu Produktivität</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>
+        </svg>
+      </div>
+      <span class="step-tag">Schritt 02 · Welten</span>
+      <h4>Lukoland &amp; Gugelhupf OS</h4>
+      <p>Streckennetze, Fahrpläne, Lükvián-Lokalisierungen und Browser-OS-Experimente im Überblick.</p>
+      <div class="card-footer">
+        <a href="/games" class="link">Zu Games</a>
+      </div>
+    </article>
+
+    <article class="card card--accent">
+      <div class="card-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+      </div>
+      <span class="step-tag" style="color:var(--red-200);">Schritt 03 · Gag-Check</span>
+      <h4>System-Test</h4>
+      <p>Prüft, ob Toasts funktionieren – und ob versehentlich Comic Sans oder ein Kölner im Code steckt.</p>
+      <div class="card-footer">
+        <button class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.6);" onclick="showToast('info', 'Typo-Radar aktiv', '0× Comic Sans, 0× Köln erkannt. LS Text ist stolz.')">Toast testen</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="onboarding-bar">
+    <div>
+      <strong>Bereit für den Code-Bereich?</strong>
+      <span class="text-muted"> Skripte, Wrapper und experimentelle Demos liegen unter Programmieren.</span>
+    </div>
+    <div style="display:flex;gap:0.7rem;flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" onclick="showToast('error')">Fehler-Toast</button>
+      <a href="/coding" class="btn btn-primary btn-sm">Programmieren öffnen</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============================== FOOTER ============================== -->
@@ -757,7 +549,7 @@ blockquote cite{
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Aeropus</div>
-      <p>Willkommen auf meiner Website. (C) Aeropus 2023-2026</p>
+      <p>Willkommen auf meiner Website. (C) Aeropus 2023-2027</p>
     </div>
     <div class="footer-col">
       <h6>Navigation</h6>
@@ -779,15 +571,13 @@ blockquote cite{
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Aeropus. Alle Rechte vorbehalten.</span>
+    <span>© 2027 Aeropus. Alle Rechte vorbehalten.</span>
     <span>Gebaut mit Raleway, Playfair Display &amp; Barlow.</span>
   </div>
 </footer>
 
-
 <!-- ============================== TOASTS ============================== -->
 <div class="toast-stack" id="toastStack"></div>
-
 
 <script>
   const burgerBtn = document.getElementById('burgerBtn');
@@ -801,16 +591,16 @@ blockquote cite{
     mainNav.classList.remove('open');
   }));
 
-  function showToast(type){
+  function showToast(type, customTitle, customText){
     const stack = document.getElementById('toastStack');
     const toast = document.createElement('div');
     toast.className = 'toast toast--' + type;
 
     const icon = type === 'error' ? '!' : 'i';
-    const title = type === 'error' ? 'Fehler aufgetreten' : 'Zur Information';
-    const text = type === 'error'
+    const title = customTitle || (type === 'error' ? 'Fehler aufgetreten' : 'Zur Information');
+    const text = customText || (type === 'error'
       ? 'Etwas ist schiefgelaufen. Bitte versuche es erneut.'
-      : 'Das ist eine kurze informative Nachricht für dich.';
+      : 'Das ist eine kurze informative Nachricht für dich.');
 
     toast.innerHTML = `
       <div class="toast-icon">${icon}</div>
