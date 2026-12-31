@@ -1270,6 +1270,13 @@ blockquote cite{
       }
     }
 
+ function isNewYearWindow(){
+      const now = new Date();
+      const m = now.getMonth(); // 0 = Jan, 11 = Dez
+      const d = now.getDate();
+      return (m === 11 && d === 31) || (m === 0 && d === 1);
+    }
+
     function endGame(won, explodedR, explodedC){
       gameOver = true;
       stopTimer();
@@ -1283,14 +1290,42 @@ blockquote cite{
           }
         }
       }
+      const newYear = isNewYearWindow();
       endMsgEl.classList.add('show', won ? 'win' : 'lose');
       endMsgEl.classList.remove(won ? 'lose' : 'win');
       endMsgEl.textContent = won
-        ? `Gewonnen! Du hast alle Felder in ${seconds}s freigelegt.`
+        ? (newYear
+            ? `Gewonnen! Alle Minen in ${seconds}s entschärft — Guten Rutsch bzw. frohes Neues!`
+            : `Gewonnen! Du hast alle Felder in ${seconds}s freigelegt.`)
         : 'Getroffen! Diese Mine hat dich erwischt — versuch es nochmal.';
+
       setCoach(won
-        ? 'Sehr gut gespielt! Klick auf „Neu starten“ für die nächste Runde.'
-        : 'Kein Problem — jede Runde ist eine neue Chance. Ich helfe dir wieder mit Hinweisen.');
+        ? (newYear
+            ? 'Saubere Arbeit! Das Jahr 2027 kann kommen — 0 Minen übrig, 100 % Startklar.'
+            : 'Sehr gut gespielt! Klick auf „Neu starten“ für die nächste Runde.')
+        : (newYear
+            ? 'Besser jetzt eine Mine als an Neujahr — einfach nochmal starten!'
+            : 'Kein Problem — jede Runde ist eine neue Chance. Ich helfe dir wieder mit Hinweisen.'));
+
+      if(won && newYear && typeof showToast === 'function'){
+        const stack = document.getElementById('toastStack');
+        const toast = document.createElement('div');
+        toast.className = 'toast toast--info';
+        toast.innerHTML = `
+          <div class="toast-icon">27</div>
+          <div>
+            <div class="toast-title">Frohes Neues 2027!</div>
+            <div class="toast-text">Coach Rosa gratuliert zum Sieg in ${seconds}s — ohne Comic Sans ins neue Jahr.</div>
+          </div>
+          <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+        `;
+        stack.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+          toast.classList.remove('show');
+          setTimeout(() => toast.remove(), 400);
+        }, 6000);
+      }
     }
 
     function resetGame(){
@@ -1303,7 +1338,9 @@ blockquote cite{
       timerEl.textContent = '0';
       buildGrid();
       renderBoard();
-      setCoach('Neue Runde! Dein erster Klick ist immer sicher — leg los.');
+      setCoach(isNewYearWindow()
+        ? 'Neue Runde zum Jahreswechsel! Dein erster Klick ist immer sicher — auf ein minenfreies 2027.'
+        : 'Neue Runde! Dein erster Klick ist immer sicher — leg los.');
     }
 
     /* ---------- Coach-Logik ---------- */
