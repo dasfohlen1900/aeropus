@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aeropus — Countdown 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   AEROPUS — DESIGNSYSTEM
+   Basisfarbe: #990000
+   ============================================================ */
+:root{
+  --red-950: #5c0000;
+  --red-900: #990000;
+  --red-800: #ad0d0d;
+  --red-700: #c22525;
+  --red-600: #d63f3f;
+  --red-500: #e5615c;
+  --red-400: #ee8b83;
+  --red-300: #f4b0a9;
+  --red-200: #f8cfc9;
+  --red-100: #fbe4e0;
+  --red-50:  #fdf3f1;
+
+  --ink-900: #2a1414;
+  --ink-700: #4a2b2b;
+  --ink-500: #7a5a58;
+  --ink-300: #b9a09d;
+  --paper-100: #fffaf8;
+  --paper-200: #fdf3f0;
+  --paper-300: #f7e5e1;
+
+  --color-bg: var(--paper-100);
+  --color-surface: #ffffff;
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-500);
+  --color-border: var(--red-100);
+  --color-primary: var(--red-900);
+  --color-primary-hover: var(--red-950);
+  --color-accent: var(--red-600);
+  --color-success: #3f7a4f;
+  --color-success-bg: #eaf5ec;
+
+  --font-sans: 'Raleway', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-footer: 'Barlow', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(153,0,0,0.08);
+  --shadow-md: 0 8px 28px rgba(153,0,0,0.14);
+  --shadow-lg: 0 20px 50px rgba(153,0,0,0.20);
+
+  --header-h: 76px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(circle at 100% 0%, var(--red-100) 0%, transparent 45%),
+    radial-gradient(circle at 0% 30%, var(--red-50) 0%, transparent 40%);
+  background-attachment: fixed;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+a{ color:inherit; text-decoration:none; }
+::selection{ background:var(--red-300); color:var(--ink-900); }
+
+/* HEADER */
+.site-header{
+  position:sticky; top:0; z-index:500; height:var(--header-h);
+  display:flex; align-items:center;
+  background:rgba(255,250,248,0.85); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--color-border);
+}
+.header-inner{
+  width:100%; max-width:1200px; margin:0 auto; padding:0 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family:var(--font-serif); font-weight:700; font-size:1.5rem;
+  color:var(--color-primary); display:flex; align-items:center; gap:0.5rem;
+}
+.logo::before{
+  content:""; width:10px; height:10px; border-radius:50%;
+  background:var(--color-primary); box-shadow:0 0 0 4px var(--red-100);
+}
+.main-nav{ display:flex; align-items:center; gap:2.2rem; }
+.main-nav a{
+  font-size:0.95rem; font-weight:600; color:var(--ink-700);
+  position:relative; padding:0.3rem 0; transition:color .2s ease;
+}
+.main-nav a::after{
+  content:""; position:absolute; left:0; bottom:-2px;
+  width:0; height:2px; background:var(--color-primary); transition:width .25s ease;
+}
+.main-nav a:hover, .main-nav a.active{ color:var(--color-primary); }
+.main-nav a:hover::after, .main-nav a.active::after{ width:100%; }
+
+.burger{
+  display:none; flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer; padding:0.5rem; z-index:600;
+}
+.burger span{ width:24px; height:2.5px; background:var(--color-primary); border-radius:2px; transition:.3s ease; }
+.burger.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 860px){
+  .main-nav{
+    position:fixed; top:var(--header-h); right:0;
+    height:calc(100vh - var(--header-h)); width:min(320px, 78vw);
+    background:var(--color-surface); flex-direction:column; align-items:flex-start;
+    padding:2.2rem 2rem; gap:1.6rem; box-shadow:var(--shadow-lg);
+    transform:translateX(100%); transition:transform .35s ease;
+  }
+  .main-nav.open{ transform:translateX(0); }
+  .main-nav a{ font-size:1.1rem; width:100%; }
+  .burger{ display:flex; }
+}
+
+/* HERO / SKY STAGE */
+.hero{
+  max-width:1200px; width:100%; margin:0 auto; padding:4rem 2rem 2rem;
+  display:grid; gap:1rem; text-align:center; justify-items:center;
+}
+.eyebrow{
+  font-size:0.8rem; font-weight:700; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--color-accent);
+}
+h1{
+  font-size:clamp(2.4rem, 5vw, 3.8rem); font-weight:800; color:var(--color-primary); line-height:1.12;
+}
+.lead{ font-size:1.15rem; color:var(--ink-700); max-width:56ch; }
+
+.section{ max-width:1200px; width:100%; margin:0 auto; padding:2rem; }
+
+.sky-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius-lg);
+  background:radial-gradient(circle at 50% 0%, #3a0707 0%, #1d0404 55%, #120202 100%);
+  color:#fff;
+  padding:3rem 1.8rem;
+  box-shadow:var(--shadow-lg);
+  text-align:center;
+  cursor:crosshair;
+  user-select:none;
+  min-height:360px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.4rem;
+}
+#fireworksCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.sky-content{
+  position:relative;
+  z-index:2;
+  display:grid;
+  gap:1.2rem;
+  justify-items:center;
+  width:100%;
+  max-width:640px;
+}
+.year-badge{
+  font-family:var(--font-serif);
+  font-size:clamp(2.8rem, 7vw, 4.6rem);
+  font-weight:900;
+  line-height:1;
+  color:#fff;
+  text-shadow:0 0 28px rgba(238,139,131,0.45);
+}
+.cd-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(72px, 1fr));
+  gap:0.9rem;
+  width:100%;
+}
+@media (max-width: 520px){
+  .cd-grid{ grid-template-columns:repeat(2, 1fr); }
+}
+.cd-box{
+  background:rgba(255,255,255,0.09);
+  border:1px solid rgba(255,255,255,0.16);
+  backdrop-filter:blur(6px);
+  border-radius:var(--radius-md);
+  padding:1.1rem 0.6rem;
+}
+.cd-num{
+  font-family:var(--font-serif);
+  font-size:clamp(2rem, 4.5vw, 3rem);
+  font-weight:900;
+  line-height:1.05;
+  color:#fff;
+}
+.cd-label{
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--red-200);
+  margin-top:0.3rem;
+}
+.sky-hint{
+  font-size:0.92rem;
+  color:var(--red-100);
+}
+.rocket-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:0.5rem;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:var(--radius-pill);
+  padding:0.45rem 1.05rem;
+  font-size:0.88rem;
+  font-weight:600;
+  color:#fff;
+}
+
+/* WORLD TIME */
+.tz-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:1.5rem;
+}
+@media (max-width: 780px){
+  .tz-grid{ grid-template-columns:1fr; }
+}
+.card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border);
+  border-radius:var(--radius-lg);
+  padding:1.8rem;
+  box-shadow:var(--shadow-sm);
+}
+.card h3{
+  font-size:1.25rem;
+  color:var(--color-primary);
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.tz-list{
+  list-style:none;
+  display:grid;
+  gap:0.65rem;
+}
+.tz-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.6rem 0.9rem;
+  border-radius:var(--radius-sm);
+  background:var(--red-50);
+  font-size:0.93rem;
+}
+.tz-item.is-2027{
+  background:var(--color-success-bg);
+  color:var(--color-success);
+}
+.tz-city{ font-weight:700; }
+.tz-time{ font-family:var(--font-footer); font-weight:600; }
+.tz-empty{ color:var(--ink-500); font-size:0.92rem; padding:0.4rem 0; }
+
+.btn{
+  font-family:var(--font-sans); font-weight:600; font-size:0.92rem;
+  padding:0.75rem 1.5rem; border-radius:var(--radius-pill); border:2px solid transparent;
+  cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem; transition:.2s ease;
+}
+.btn-outline-light{
+  background:transparent; border-color:rgba(255,255,255,0.6); color:#fff;
+}
+.btn-outline-light:hover{ background:#fff; color:var(--color-primary); }
+
+/* FOOTER */
+.site-footer{
+  font-family: var(--font-footer);
+  background: linear-gradient(160deg, var(--red-950), var(--color-primary));
+  color: var(--red-100);
+  margin-top:auto;
+}
+.footer-inner{
+  max-width:1200px; margin:0 auto; padding:3.5rem 2rem 2rem;
+  display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2.5rem;
+}
+.footer-brand{ font-family:var(--font-serif); font-size:1.4rem; color:#fff; margin-bottom:0.8rem; }
+.footer-inner p{ color:var(--red-200); font-size:0.9rem; max-width:32ch; }
+.footer-col h6{ color:var(--red-200); margin-bottom:1rem; letter-spacing:0.12em; font-size:0.85rem; text-transform:uppercase; }
+.footer-col a{
+  display:block; color:var(--red-100); font-size:0.92rem; padding:0.35rem 0; font-weight:500; transition:.2s ease;
+}
+.footer-col a:hover{ color:#fff; transform:translateX(3px); }
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.15); padding:1.4rem 2rem;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.8rem;
+  max-width:1200px; margin:0 auto; font-size:0.82rem; color:var(--red-200);
+}
+@media (max-width:760px){ .footer-inner{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .footer-inner{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">Aeropus</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="/">Aeropus</a>
+      <a href="/ueber">Über mich</a>
+      <a href="/productivity">Produktivität</a>
+      <a href="/games">Games</a>
+      <a href="/coding">Programmieren</a>
+      <a href="/mehr" class="active">Mehr</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Silvester-Spezial</span>
+  <h1>Countdown 2027</h1>
+  <p class="lead">Live-Countdown bis zum Jahreswechsel in Nordhorn – inklusive Weltzeit-Übersicht und interaktivem Raketenhimmel.</p>
+</section>
+
+<section class="section">
+  <div class="sky-card" id="skyCard" title="Klicken oder tippen, um eine Rakete zu zünden">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="sky-content">
+      <div class="year-badge" id="yearBadge">2027</div>
+      <div class="cd-grid">
+        <div class="cd-box">
+          <div class="cd-num" id="cdDays">0</div>
+          <div class="cd-label">Tage</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-label">Stunden</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-label">Minuten</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-label">Sekunden</div>
+        </div>
+      </div>
+      <p class="sky-hint" id="skyStatus">Tippe in den Himmel, um eine Rakete zu zünden.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.8rem;align-items:center;justify-content:center;">
+        <span class="rocket-pill">Gezündete Raketen: <strong id="rocketCount">0</strong></span>
+        <button type="button" class="btn btn-outline-light" id="launchBtn">Rakete starten</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div style="margin-bottom:1.5rem;">
+    <span class="eyebrow">Zeitzonen-Check</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);color:var(--color-primary);">Wer hat schon 2027?</h2>
+  </div>
+  <div class="tz-grid">
+    <article class="card">
+      <h3><span>Bereits 2027</span><span id="count2027" style="font-size:0.9rem;color:var(--color-success);">0</span></h3>
+      <ul class="tz-list" id="list2027"></ul>
+    </article>
+    <article class="card">
+      <h3><span>Noch 2026</span><span id="count2026" style="font-size:0.9rem;color:var(--ink-500);">0</span></h3>
+      <ul class="tz-list" id="list2026"></ul>
+    </article>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Aeropus</div>
+      <p>Meine persönliche Seite — Produktivität, Games, Code und mehr an einem Ort. (C) Aeropus 2023–<span class="js-year">2027</span></p>
+    </div>
+    <div class="footer-col">
+      <h6>Navigation</h6>
+      <a href="/">Aeropus</a>
+      <a href="/ueber">Über mich</a>
+      <a href="/productivity">Produktivität</a>
+    </div>
+    <div class="footer-col">
+      <h6>Mehr</h6>
+      <a href="/games">Games</a>
+      <a href="/coding">Programmieren</a>
+      <a href="/mehr">Mehr</a>
+    </div>
+    <div class="footer-col">
+      <h6>Kontakt</h6>
+      <a href="#">E-Mail</a>
+      <a href="#">GitHub</a>
+      <a href="#">Impressum</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span class="js-year">2027</span> Aeropus. Alle Rechte vorbehalten.</span>
+    <span>Gebaut mit Raleway, Playfair Display &amp; Barlow.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.js-year').forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mainNav = document.getElementById('mainNav');
+  burgerBtn.addEventListener('click', () => {
+    burgerBtn.classList.toggle('open');
+    mainNav.classList.toggle('open');
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burgerBtn.classList.remove('open');
+    mainNav.classList.remove('open');
+  }));
+
+  /* ============================================================
+     COUNTDOWN & ZEITZONEN
+     ============================================================ */
+  const TARGET_UTC = new Date('2027-01-01T00:00:00+01:00').getTime();
+  const pad = n => String(Math.max(0, n)).padStart(2, '0');
+
+  const CITIES = [
+    { name: 'Kiritimati (UTC+14)', tz: 'Pacific/Kiritimati' },
+    { name: 'Auckland', tz: 'Pacific/Auckland' },
+    { name: 'Sydney', tz: 'Australia/Sydney' },
+    { name: 'Tokio', tz: 'Asia/Tokyo' },
+    { name: 'Peking', tz: 'Asia/Shanghai' },
+    { name: 'Bangkok', tz: 'Asia/Bangkok' },
+    { name: 'Dubai', tz: 'Asia/Dubai' },
+    { name: 'Nordhorn / Berlin', tz: 'Europe/Berlin' },
+    { name: 'London', tz: 'Europe/London' },
+    { name: 'New York', tz: 'America/New_York' },
+    { name: 'Los Angeles', tz: 'America/Los_Angeles' }
+  ];
+
+  function updateCountdown(){
+    const now = Date.now();
+    const diff = TARGET_UTC - now;
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '0';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMins').textContent = '00';
+      document.getElementById('cdSecs').textContent = '00';
+      document.getElementById('skyStatus').textContent = 'Frohes Neues 2027! Tippe in den Himmel für mehr Raketen.';
+      document.title = 'Frohes Neues 2027 — Aeropus';
+    } else {
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d);
+      document.getElementById('cdHours').textContent = pad(h);
+      document.getElementById('cdMins').textContent = pad(m);
+      document.getElementById('cdSecs').textContent = pad(s);
+    }
+
+    const list2027 = document.getElementById('list2027');
+    const list2026 = document.getElementById('list2026');
+    list2027.innerHTML = '';
+    list2026.innerHTML = '';
+    let c27 = 0, c26 = 0;
+
+    CITIES.forEach(city => {
+      const parts = new Intl.DateTimeFormat('de-DE', {
+        timeZone: city.tz,
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      }).formatToParts(new Date(now));
+      const yr = Number(parts.find(p => p.type === 'year').value);
+      const hr = parts.find(p => p.type === 'hour').value;
+      const mn = parts.find(p => p.type === 'minute').value;
+      const sc = parts.find(p => p.type === 'second').value;
+
+      const li = document.createElement('li');
+      li.className = 'tz-item' + (yr >= 2027 ? ' is-2027' : '');
+      li.innerHTML = `<span class="tz-city">${city.name}</span><span class="tz-time">${hr}:${mn}:${sc} (${yr})</span>`;
+      if (yr >= 2027) {
+        list2027.appendChild(li);
+        c27++;
+      } else {
+        list2026.appendChild(li);
+        c26++;
+      }
+    });
+
+    if (c27 === 0) list2027.innerHTML = '<li class="tz-empty">Aktuell noch keine Stadt in unserer Liste.</li>';
+    if (c26 === 0) list2026.innerHTML = '<li class="tz-empty">Alle Städte sind bereits in 2027!</li>';
+    document.getElementById('count2027').textContent = c27;
+    document.getElementById('count2026').textContent = c26;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ============================================================
+     RAKETEN-FEUERWERK (CANVAS)
+     ============================================================ */
+  const skyCard = document.getElementById('skyCard');
+  const canvas = document.getElementById('fireworksCanvas');
+  const ctx = canvas.getContext('2d');
+  const rocketCountEl = document.getElementById('rocketCount');
+  let rocketCount = 0;
+  let particles = [];
+
+  function resizeCanvas(){
+    canvas.width = skyCard.clientWidth;
+    canvas.height = skyCard.clientHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const COLORS = ['#ffffff', '#fbe4e0', '#ee8b83', '#f4b0a9', '#ffd166', '#e5615c'];
+
+  function spawnFirework(x, y){
+    rocketCount++;
+    rocketCountEl.textContent = rocketCount;
+    const count = 36;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+      const speed = 1.6 + Math.random() * 3.8;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        radius: 1.5 + Math.random() * 2.2,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.alpha > 0.02);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.045;
+      p.alpha -= 0.015;
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  skyCard.addEventListener('click', (e) => {
+    if (e.target.id === 'launchBtn') return;
+    const rect = skyCard.getBoundingClientRect();
+    spawnFirework(e.clientX - rect.left, e.clientY - rect.top);
+  });
+
+  document.getElementById('launchBtn').addEventListener('click', () => {
+    const x = canvas.width * (0.2 + Math.random() * 0.6);
+    const y = canvas.height * (0.2 + Math.random() * 0.45);
+    spawnFirework(x, y);
+  });
+</script>
+</body>
+</html>
